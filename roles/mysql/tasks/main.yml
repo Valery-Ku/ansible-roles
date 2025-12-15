@@ -1,0 +1,33 @@
+---
+- name: Установить MySQL
+  apt:
+    name: mariadb-server
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+- name: Запустить и включить MySQL
+  service:
+    name: mariadb
+    state: started
+    enabled: yes
+- name: Установить пароль root для MySQL (через command, так как по умолчанию без пароля)
+  command: mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '{{ mysql_root_password }}'; FLUSH PRIVILEGES;"
+  become: yes
+  ignore_errors: yes
+- name: Создать базу данных для WordPress
+  mysql_db:
+    name: "{{ wp_db_name }}"
+    state: present
+    login_user: root
+    login_password: "{{ mysql_root_password }}"
+  become: yes
+- name: Создать пользователя для WordPress
+  mysql_user:
+    name: "{{ wp_db_user }}"
+    password: "{{ wp_db_password }}"
+    host: localhost
+    priv: "{{ wp_db_name }}.*:ALL"
+    state: present
+    login_user: root
+    login_password: "{{ mysql_root_password }}"
+  become: yes

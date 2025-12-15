@@ -1,0 +1,12 @@
+---
+- name: Установить PHP и модули
+  apt:
+    name:
+      - php
+      - php-mysql
+      - php-xml
+      - php-mbstring
+      - php-curl
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"

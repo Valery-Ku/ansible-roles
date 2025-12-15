@@ -1,0 +1,28 @@
+---
+- name: Установить Apache
+  apt:
+    name: apache2
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+  notify: Перезапустить Apache
+
+- name: Включить модуль rewrite
+  apache2_module:
+    name: rewrite
+    state: present
+  notify: Перезапустить Apache
+
+- name: Скопировать конфигурацию виртуального хоста
+  template:
+    src: wordpress.conf.j2
+    dest: /etc/apache2/sites-available/wordpress.conf
+  notify: Перезапустить Apache
+
+- name: Включить виртуальный хост
+  command: a2ensite wordpress
+  notify: Перезапустить Apache
+
+- name: Отключить дефолтный сайт
+  command: a2dissite 000-default
+  notify: Перезапустить Apache

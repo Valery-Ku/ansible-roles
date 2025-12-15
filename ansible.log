@@ -1,0 +1,1478 @@
+ansible-playbook [core 2.20.0]
+  config file = /home/vagrant/.ansible.cfg
+  configured module search path = ['/home/vagrant/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/vagrant/.local/lib/python3.13/site-packages/ansible
+  ansible collection location = /home/vagrant/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/vagrant/.local/bin/ansible-playbook
+  python version = 3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0] (/usr/bin/python3)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+Using /home/vagrant/.ansible.cfg as config file
+setting up inventory plugins
+Loading collection ansible.builtin from 
+host_list declined parsing /mnt/shared/group_vars/inventory/inventory.yaml as it did not pass its verify_file() method
+Set default localhost to localhost
+Parsed /mnt/shared/group_vars/inventory/inventory.yaml inventory source with yaml plugin
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+redirecting (type: modules) ansible.builtin.apache2_module to community.general.apache2_module
+Loading collection community.general from /home/vagrant/.local/lib/python3.13/site-packages/ansible_collections/community/general
+redirecting (type: modules) ansible.builtin.mysql_db to community.mysql.mysql_db
+Loading collection community.mysql from /home/vagrant/.local/lib/python3.13/site-packages/ansible_collections/community/mysql
+redirecting (type: modules) ansible.builtin.mysql_user to community.mysql.mysql_user
+Loading callback plugin default of type stdout, v2.0 from /home/vagrant/.local/lib/python3.13/site-packages/ansible/plugins/callback/default.py
+Skipping callback 'minimal', as we already have a stdout callback.
+Skipping callback 'oneline', as we already have a stdout callback.
+
+PLAYBOOK: site.yml *************************************************************
+Positional arguments: playbooks/site.yml
+verbosity: 4
+connection: ssh
+become: True
+become_method: sudo
+tags: ('all',)
+inventory: ('/mnt/shared/group_vars/inventory/inventory.yaml',)
+forks: 5
+1 plays in playbooks/site.yml
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+PLAY [webservers] **************************************************************
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [Gathering Facts] *********************************************************
+task path: /mnt/shared/playbooks/site.yml:2
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809479.1275315-15022-82649605699101 `" && echo ansible-tmp-1765809479.1275315-15022-82649605699101="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809479.1275315-15022-82649605699101 `" ) && sleep 0'
+<localhost> Attempting python interpreter discovery.
+<localhost> EXEC /bin/sh -c 'echo FOUND; command -v '"'"'python3.14'"'"'; command -v '"'"'python3.13'"'"'; command -v '"'"'python3.12'"'"'; command -v '"'"'python3.11'"'"'; command -v '"'"'python3.10'"'"'; command -v '"'"'python3.9'"'"'; command -v '"'"'/usr/bin/python3'"'"'; command -v '"'"'python3'"'"'; echo ENDFOUND && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/setup.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmp0qlu5hw4 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809479.1275315-15022-82649605699101/AnsiballZ_setup.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809479.1275315-15022-82649605699101/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809479.1275315-15022-82649605699101/AnsiballZ_setup.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=gxailwxnpxgiaimnarmovsilmdwcwwci] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-gxailwxnpxgiaimnarmovsilmdwcwwci ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809479.1275315-15022-82649605699101/AnsiballZ_setup.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809479.1275315-15022-82649605699101/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost]
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [apache : Установить Apache] **********************************************
+task path: /mnt/shared/roles/apache/tasks/main.yml:2
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809480.2187207-15102-263630072345804 `" && echo ansible-tmp-1765809480.2187207-15102-263630072345804="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809480.2187207-15102-263630072345804 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/apt.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpjb4hvdll TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809480.2187207-15102-263630072345804/AnsiballZ_apt.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809480.2187207-15102-263630072345804/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809480.2187207-15102-263630072345804/AnsiballZ_apt.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=fuphsyecruvptdructpenavcwryozmpj] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-fuphsyecruvptdructpenavcwryozmpj ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809480.2187207-15102-263630072345804/AnsiballZ_apt.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809480.2187207-15102-263630072345804/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "cache_update_time": 1765807286,
+    "cache_updated": false,
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "allow_change_held_packages": false,
+            "allow_downgrade": false,
+            "allow_unauthenticated": false,
+            "auto_install_module_deps": true,
+            "autoclean": false,
+            "autoremove": false,
+            "cache_valid_time": 0,
+            "clean": false,
+            "deb": null,
+            "default_release": null,
+            "dpkg_options": "force-confdef,force-confold",
+            "fail_on_autoremove": false,
+            "force": false,
+            "force_apt_get": false,
+            "install_recommends": null,
+            "lock_timeout": 60,
+            "name": "apache2",
+            "only_upgrade": false,
+            "package": [
+                "apache2"
+            ],
+            "policy_rc_d": null,
+            "purge": false,
+            "state": "present",
+            "update_cache": true,
+            "update_cache_retries": 5,
+            "update_cache_retry_max_delay": 12,
+            "upgrade": null
+        }
+    }
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [apache : Включить модуль rewrite] ****************************************
+task path: /mnt/shared/roles/apache/tasks/main.yml:10
+redirecting (type: modules) ansible.builtin.apache2_module to community.general.apache2_module
+redirecting (type: modules) ansible.builtin.apache2_module to community.general.apache2_module
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.1273537-15147-102210862360937 `" && echo ansible-tmp-1765809482.1273537-15147-102210862360937="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.1273537-15147-102210862360937 `" ) && sleep 0'
+redirecting (type: modules) ansible.builtin.apache2_module to community.general.apache2_module
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible_collections/community/general/plugins/modules/apache2_module.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpcf40z_i1 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.1273537-15147-102210862360937/AnsiballZ_apache2_module.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.1273537-15147-102210862360937/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.1273537-15147-102210862360937/AnsiballZ_apache2_module.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=ksstqvqtrlcxhpstthwxwvanidfefimy] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-ksstqvqtrlcxhpstthwxwvanidfefimy ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.1273537-15147-102210862360937/AnsiballZ_apache2_module.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.1273537-15147-102210862360937/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "force": false,
+            "identifier": "rewrite_module",
+            "ignore_configcheck": false,
+            "name": "rewrite",
+            "state": "present",
+            "warn_mpm_absent": true
+        }
+    },
+    "result": "Module rewrite enabled"
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [apache : Скопировать конфигурацию виртуального хоста] ********************
+task path: /mnt/shared/roles/apache/tasks/main.yml:16
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022 `" && echo ansible-tmp-1765809482.7249792-15178-181736985519022="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/stat.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpfml_kg1d TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/AnsiballZ_stat.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/AnsiballZ_stat.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=yzwdqkfhyhbdiqlxvpjmttqknigufesb] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-yzwdqkfhyhbdiqlxvpjmttqknigufesb ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/AnsiballZ_stat.py'"'"' && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/file.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmp75mqlyid TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/AnsiballZ_file.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/AnsiballZ_file.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=xllqvdfqkidabdkkjlnrpfzpsxxjmxai] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-xllqvdfqkidabdkkjlnrpfzpsxxjmxai ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/AnsiballZ_file.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809482.7249792-15178-181736985519022/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "changed": false,
+    "checksum": "54e6196d9fa25c656ff62add4710c2d934c08cce",
+    "dest": "/etc/apache2/sites-available/wordpress.conf",
+    "diff": [],
+    "gid": 0,
+    "group": "root",
+    "invocation": {
+        "module_args": {
+            "_diff_peek": null,
+            "_original_basename": "wordpress.conf.j2",
+            "access_time": null,
+            "access_time_format": "%Y%m%d%H%M.%S",
+            "attributes": null,
+            "dest": "/etc/apache2/sites-available/wordpress.conf",
+            "follow": true,
+            "force": false,
+            "group": null,
+            "mode": null,
+            "modification_time": null,
+            "modification_time_format": "%Y%m%d%H%M.%S",
+            "owner": null,
+            "path": "/etc/apache2/sites-available/wordpress.conf",
+            "recurse": false,
+            "selevel": null,
+            "serole": null,
+            "setype": null,
+            "seuser": null,
+            "src": null,
+            "state": "file",
+            "unsafe_writes": false
+        }
+    },
+    "mode": "0644",
+    "owner": "root",
+    "path": "/etc/apache2/sites-available/wordpress.conf",
+    "size": 367,
+    "state": "file",
+    "uid": 0
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [apache : Включить виртуальный хост] **************************************
+task path: /mnt/shared/roles/apache/tasks/main.yml:22
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809483.7568872-15219-62981704707910 `" && echo ansible-tmp-1765809483.7568872-15219-62981704707910="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809483.7568872-15219-62981704707910 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/command.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpc1jyahvr TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809483.7568872-15219-62981704707910/AnsiballZ_command.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809483.7568872-15219-62981704707910/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809483.7568872-15219-62981704707910/AnsiballZ_command.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=piffxcdhmkmsskvydhwaaxdlvkbbaczr] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-piffxcdhmkmsskvydhwaaxdlvkbbaczr ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809483.7568872-15219-62981704707910/AnsiballZ_command.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809483.7568872-15219-62981704707910/ > /dev/null 2>&1 && sleep 0'
+Notification for handler Перезапустить Apache has been saved.
+changed: [localhost] => {
+    "changed": true,
+    "cmd": [
+        "a2ensite",
+        "wordpress"
+    ],
+    "delta": "0:00:00.035213",
+    "end": "2025-12-15 17:38:04.140470",
+    "invocation": {
+        "module_args": {
+            "_raw_params": "a2ensite wordpress",
+            "_uses_shell": false,
+            "argv": null,
+            "chdir": null,
+            "cmd": null,
+            "creates": null,
+            "executable": null,
+            "expand_argument_vars": true,
+            "removes": null,
+            "stdin": null,
+            "stdin_add_newline": true,
+            "strip_empty_ends": true
+        }
+    },
+    "msg": "",
+    "rc": 0,
+    "start": "2025-12-15 17:38:04.105257",
+    "stderr": "",
+    "stderr_lines": [],
+    "stdout": "Site wordpress already enabled",
+    "stdout_lines": [
+        "Site wordpress already enabled"
+    ]
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [apache : Отключить дефолтный сайт] ***************************************
+task path: /mnt/shared/roles/apache/tasks/main.yml:26
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.2713208-15251-48628135801481 `" && echo ansible-tmp-1765809484.2713208-15251-48628135801481="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.2713208-15251-48628135801481 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/command.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmp226fw5n7 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.2713208-15251-48628135801481/AnsiballZ_command.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.2713208-15251-48628135801481/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.2713208-15251-48628135801481/AnsiballZ_command.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=namklecplehqoqroelxnuohwsvtwfosq] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-namklecplehqoqroelxnuohwsvtwfosq ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.2713208-15251-48628135801481/AnsiballZ_command.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.2713208-15251-48628135801481/ > /dev/null 2>&1 && sleep 0'
+Notification for handler Перезапустить Apache has been saved.
+changed: [localhost] => {
+    "changed": true,
+    "cmd": [
+        "a2dissite",
+        "000-default"
+    ],
+    "delta": "0:00:00.038379",
+    "end": "2025-12-15 17:38:04.542817",
+    "invocation": {
+        "module_args": {
+            "_raw_params": "a2dissite 000-default",
+            "_uses_shell": false,
+            "argv": null,
+            "chdir": null,
+            "cmd": null,
+            "creates": null,
+            "executable": null,
+            "expand_argument_vars": true,
+            "removes": null,
+            "stdin": null,
+            "stdin_add_newline": true,
+            "strip_empty_ends": true
+        }
+    },
+    "msg": "",
+    "rc": 0,
+    "start": "2025-12-15 17:38:04.504438",
+    "stderr": "",
+    "stderr_lines": [],
+    "stdout": "Site 000-default already disabled",
+    "stdout_lines": [
+        "Site 000-default already disabled"
+    ]
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [mysql : Установить MySQL] ************************************************
+task path: /mnt/shared/roles/mysql/tasks/main.yml:2
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.6669917-15283-227793479826813 `" && echo ansible-tmp-1765809484.6669917-15283-227793479826813="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.6669917-15283-227793479826813 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/apt.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpgw1br676 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.6669917-15283-227793479826813/AnsiballZ_apt.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.6669917-15283-227793479826813/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.6669917-15283-227793479826813/AnsiballZ_apt.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=zgyfyorzsbvgmptnbujnkgwasyvdndky] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-zgyfyorzsbvgmptnbujnkgwasyvdndky ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.6669917-15283-227793479826813/AnsiballZ_apt.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809484.6669917-15283-227793479826813/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "cache_update_time": 1765807286,
+    "cache_updated": false,
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "allow_change_held_packages": false,
+            "allow_downgrade": false,
+            "allow_unauthenticated": false,
+            "auto_install_module_deps": true,
+            "autoclean": false,
+            "autoremove": false,
+            "cache_valid_time": 0,
+            "clean": false,
+            "deb": null,
+            "default_release": null,
+            "dpkg_options": "force-confdef,force-confold",
+            "fail_on_autoremove": false,
+            "force": false,
+            "force_apt_get": false,
+            "install_recommends": null,
+            "lock_timeout": 60,
+            "name": "mariadb-server",
+            "only_upgrade": false,
+            "package": [
+                "mariadb-server"
+            ],
+            "policy_rc_d": null,
+            "purge": false,
+            "state": "present",
+            "update_cache": true,
+            "update_cache_retries": 5,
+            "update_cache_retry_max_delay": 12,
+            "upgrade": null
+        }
+    }
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [mysql : Запустить и включить MySQL] **************************************
+task path: /mnt/shared/roles/mysql/tasks/main.yml:8
+Running ansible.legacy.systemd
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809486.2200813-15328-214495434383744 `" && echo ansible-tmp-1765809486.2200813-15328-214495434383744="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809486.2200813-15328-214495434383744 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/systemd.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmp588cxu15 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809486.2200813-15328-214495434383744/AnsiballZ_systemd.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809486.2200813-15328-214495434383744/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809486.2200813-15328-214495434383744/AnsiballZ_systemd.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=oluxztkmfjrgpudqfwjgtmwfsukifccj] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-oluxztkmfjrgpudqfwjgtmwfsukifccj ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809486.2200813-15328-214495434383744/AnsiballZ_systemd.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809486.2200813-15328-214495434383744/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "changed": false,
+    "enabled": true,
+    "invocation": {
+        "module_args": {
+            "daemon_reexec": false,
+            "daemon_reload": false,
+            "enabled": true,
+            "force": null,
+            "masked": null,
+            "name": "mariadb",
+            "no_block": false,
+            "scope": "system",
+            "state": "started"
+        }
+    },
+    "name": "mariadb",
+    "state": "started",
+    "status": {
+        "ActiveEnterTimestamp": "Fri 2025-12-12 18:42:47 MSK",
+        "ActiveEnterTimestampMonotonic": "15396459508",
+        "ActiveExitTimestamp": "Fri 2025-12-12 18:10:15 MSK",
+        "ActiveExitTimestampMonotonic": "13443909162",
+        "ActiveState": "active",
+        "After": "systemd-journald.socket network.target basic.target sysinit.target system.slice",
+        "AllowIsolate": "no",
+        "AmbientCapabilities": "cap_ipc_lock",
+        "AssertResult": "yes",
+        "AssertTimestamp": "Fri 2025-12-12 18:42:47 MSK",
+        "AssertTimestampMonotonic": "15395653381",
+        "Before": "shutdown.target multi-user.target",
+        "BindLogSockets": "no",
+        "BlockIOAccounting": "no",
+        "BlockIOWeight": "[not set]",
+        "CPUAccounting": "yes",
+        "CPUAffinityFromNUMA": "no",
+        "CPUQuotaPerSecUSec": "infinity",
+        "CPUQuotaPeriodUSec": "infinity",
+        "CPUSchedulingPolicy": "0",
+        "CPUSchedulingPriority": "0",
+        "CPUSchedulingResetOnFork": "no",
+        "CPUShares": "[not set]",
+        "CPUUsageNSec": "19063452000",
+        "CPUWeight": "[not set]",
+        "CacheDirectoryMode": "0755",
+        "CanFreeze": "yes",
+        "CanIsolate": "no",
+        "CanLiveMount": "yes",
+        "CanReload": "no",
+        "CanStart": "yes",
+        "CanStop": "yes",
+        "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon cap_bpf cap_checkpoint_restore",
+        "CleanResult": "success",
+        "CollectMode": "inactive",
+        "ConditionResult": "yes",
+        "ConditionTimestamp": "Fri 2025-12-12 18:42:47 MSK",
+        "ConditionTimestampMonotonic": "15395653365",
+        "ConfigurationDirectoryMode": "0755",
+        "Conflicts": "shutdown.target",
+        "ControlGroup": "/system.slice/mariadb.service",
+        "ControlGroupId": "4467",
+        "ControlPID": "0",
+        "CoredumpFilter": "0x33",
+        "CoredumpReceive": "no",
+        "DebugInvocation": "no",
+        "DefaultDependencies": "yes",
+        "DefaultMemoryLow": "0",
+        "DefaultMemoryMin": "0",
+        "DefaultStartupMemoryLow": "0",
+        "Delegate": "no",
+        "Description": "MariaDB 11.8.3 database server",
+        "DevicePolicy": "auto",
+        "Documentation": "\"man:mariadbd(8)\" https://mariadb.com/kb/en/library/systemd/",
+        "DynamicUser": "no",
+        "EffectiveMemoryHigh": "1014427648",
+        "EffectiveMemoryMax": "1014427648",
+        "EffectiveTasksMax": "7230",
+        "EnvironmentFiles": "/run/mysqld/wsrep-start-position (ignore_errors=yes)",
+        "ExecMainCode": "0",
+        "ExecMainExitTimestampMonotonic": "0",
+        "ExecMainHandoffTimestamp": "Fri 2025-12-12 18:42:47 MSK",
+        "ExecMainHandoffTimestampMonotonic": "15395788312",
+        "ExecMainPID": "3732",
+        "ExecMainStartTimestamp": "Fri 2025-12-12 18:42:47 MSK",
+        "ExecMainStartTimestampMonotonic": "15395768913",
+        "ExecMainStatus": "0",
+        "ExecStart": "{ path=/usr/sbin/mariadbd ; argv[]=/usr/sbin/mariadbd $MYSQLD_OPTS $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartEx": "{ path=/usr/sbin/mariadbd ; argv[]=/usr/sbin/mariadbd $MYSQLD_OPTS $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartPost": "{ path=/etc/mysql/debian-start ; argv[]=/etc/mysql/debian-start ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartPostEx": "{ path=/etc/mysql/debian-start ; argv[]=/etc/mysql/debian-start ; flags=privileged ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartPre": "{ path=/bin/sh ; argv[]=/bin/sh -c [ ! -e /usr/bin/galera_recovery ] && VAR= ||   VAR=`/usr/bin/galera_recovery`; [ $? -eq 0 ]   && echo _WSREP_START_POSITION=$VAR > /run/mysqld/wsrep-start-position || exit 1 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStartPreEx": "{ path=/bin/sh ; argv[]=/bin/sh -c [ ! -e /usr/bin/galera_recovery ] && VAR= ||   VAR=`/usr/bin/galera_recovery`; [ $? -eq 0 ]   && echo _WSREP_START_POSITION=$VAR > /run/mysqld/wsrep-start-position || exit 1 ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExitType": "main",
+        "ExtensionImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "FailureAction": "none",
+        "FileDescriptorStoreMax": "0",
+        "FileDescriptorStorePreserve": "restart",
+        "FinalKillSignal": "9",
+        "FragmentPath": "/usr/lib/systemd/system/mariadb.service",
+        "FreezerState": "running",
+        "GID": "104",
+        "Group": "mysql",
+        "GuessMainPID": "yes",
+        "IOAccounting": "no",
+        "IOReadBytes": "[not set]",
+        "IOReadOperations": "[not set]",
+        "IOSchedulingClass": "2",
+        "IOSchedulingPriority": "4",
+        "IOWeight": "[not set]",
+        "IOWriteBytes": "[not set]",
+        "IOWriteOperations": "[not set]",
+        "IPAccounting": "no",
+        "IPEgressBytes": "[no data]",
+        "IPEgressPackets": "[no data]",
+        "IPIngressBytes": "[no data]",
+        "IPIngressPackets": "[no data]",
+        "Id": "mariadb.service",
+        "IgnoreOnIsolate": "no",
+        "IgnoreSIGPIPE": "yes",
+        "InactiveEnterTimestamp": "Fri 2025-12-12 18:34:26 MSK",
+        "InactiveEnterTimestampMonotonic": "14894777557",
+        "InactiveExitTimestamp": "Fri 2025-12-12 18:42:47 MSK",
+        "InactiveExitTimestampMonotonic": "15395692262",
+        "InvocationID": "2cb7ad819e464cb1b05afa62554b14b4",
+        "JobRunningTimeoutUSec": "infinity",
+        "JobTimeoutAction": "none",
+        "JobTimeoutUSec": "infinity",
+        "KeyringMode": "private",
+        "KillMode": "control-group",
+        "KillSignal": "15",
+        "LimitAS": "infinity",
+        "LimitASSoft": "infinity",
+        "LimitCORE": "infinity",
+        "LimitCORESoft": "0",
+        "LimitCPU": "infinity",
+        "LimitCPUSoft": "infinity",
+        "LimitDATA": "infinity",
+        "LimitDATASoft": "infinity",
+        "LimitFSIZE": "infinity",
+        "LimitFSIZESoft": "infinity",
+        "LimitLOCKS": "infinity",
+        "LimitLOCKSSoft": "infinity",
+        "LimitMEMLOCK": "524288",
+        "LimitMEMLOCKSoft": "524288",
+        "LimitMSGQUEUE": "819200",
+        "LimitMSGQUEUESoft": "819200",
+        "LimitNICE": "0",
+        "LimitNICESoft": "0",
+        "LimitNOFILE": "32768",
+        "LimitNOFILESoft": "32768",
+        "LimitNPROC": "3652",
+        "LimitNPROCSoft": "3652",
+        "LimitRSS": "infinity",
+        "LimitRSSSoft": "infinity",
+        "LimitRTPRIO": "0",
+        "LimitRTPRIOSoft": "0",
+        "LimitRTTIME": "infinity",
+        "LimitRTTIMESoft": "infinity",
+        "LimitSIGPENDING": "3652",
+        "LimitSIGPENDINGSoft": "3652",
+        "LimitSTACK": "infinity",
+        "LimitSTACKSoft": "8388608",
+        "LiveMountResult": "success",
+        "LoadState": "loaded",
+        "LockPersonality": "no",
+        "LogLevelMax": "-1",
+        "LogRateLimitBurst": "0",
+        "LogRateLimitIntervalUSec": "0",
+        "LogsDirectoryMode": "0755",
+        "MainPID": "3732",
+        "ManagedOOMMemoryPressure": "auto",
+        "ManagedOOMMemoryPressureDurationUSec": "[not set]",
+        "ManagedOOMMemoryPressureLimit": "0",
+        "ManagedOOMPreference": "none",
+        "ManagedOOMSwap": "auto",
+        "MemoryAccounting": "yes",
+        "MemoryAvailable": "437694464",
+        "MemoryCurrent": "132050944",
+        "MemoryDenyWriteExecute": "no",
+        "MemoryHigh": "infinity",
+        "MemoryKSM": "no",
+        "MemoryLimit": "infinity",
+        "MemoryLow": "0",
+        "MemoryMax": "infinity",
+        "MemoryMin": "0",
+        "MemoryPeak": "134848512",
+        "MemoryPressureThresholdUSec": "200ms",
+        "MemoryPressureWatch": "auto",
+        "MemorySwapCurrent": "0",
+        "MemorySwapMax": "infinity",
+        "MemorySwapPeak": "0",
+        "MemoryZSwapCurrent": "0",
+        "MemoryZSwapMax": "infinity",
+        "MemoryZSwapWriteback": "yes",
+        "MountAPIVFS": "no",
+        "MountImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "NFileDescriptorStore": "0",
+        "NRestarts": "0",
+        "NUMAPolicy": "n/a",
+        "Names": "mariadb.service mysql.service mysqld.service",
+        "NeedDaemonReload": "no",
+        "Nice": "0",
+        "NoNewPrivileges": "no",
+        "NonBlocking": "no",
+        "NotifyAccess": "main",
+        "OOMPolicy": "stop",
+        "OOMScoreAdjust": "0",
+        "OnFailureJobMode": "replace",
+        "OnSuccessJobMode": "fail",
+        "Perpetual": "no",
+        "PrivateDevices": "no",
+        "PrivateIPC": "no",
+        "PrivateMounts": "no",
+        "PrivateNetwork": "no",
+        "PrivatePIDs": "no",
+        "PrivateTmp": "no",
+        "PrivateTmpEx": "no",
+        "PrivateUsers": "no",
+        "PrivateUsersEx": "no",
+        "ProcSubset": "all",
+        "ProtectClock": "no",
+        "ProtectControlGroups": "no",
+        "ProtectControlGroupsEx": "no",
+        "ProtectHome": "yes",
+        "ProtectHostname": "no",
+        "ProtectKernelLogs": "no",
+        "ProtectKernelModules": "no",
+        "ProtectKernelTunables": "no",
+        "ProtectProc": "default",
+        "ProtectSystem": "full",
+        "RefuseManualStart": "no",
+        "RefuseManualStop": "no",
+        "ReloadResult": "success",
+        "ReloadSignal": "1",
+        "RemainAfterExit": "no",
+        "RemoveIPC": "no",
+        "Requires": "sysinit.target system.slice",
+        "Restart": "on-abnormal",
+        "RestartKillSignal": "15",
+        "RestartMaxDelayUSec": "infinity",
+        "RestartMode": "normal",
+        "RestartSteps": "0",
+        "RestartUSec": "5s",
+        "RestartUSecNext": "5s",
+        "RestrictNamespaces": "no",
+        "RestrictRealtime": "no",
+        "RestrictSUIDSGID": "no",
+        "Result": "success",
+        "RootDirectoryStartOnly": "no",
+        "RootEphemeral": "no",
+        "RootImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "RuntimeDirectoryMode": "0755",
+        "RuntimeDirectoryPreserve": "no",
+        "RuntimeMaxUSec": "infinity",
+        "RuntimeRandomizedExtraUSec": "0",
+        "SameProcessGroup": "no",
+        "SecureBits": "0",
+        "SendSIGHUP": "no",
+        "SendSIGKILL": "no",
+        "SetLoginEnvironment": "yes",
+        "Slice": "system.slice",
+        "StandardError": "inherit",
+        "StandardInput": "null",
+        "StandardOutput": "journal",
+        "StartLimitAction": "none",
+        "StartLimitBurst": "5",
+        "StartLimitIntervalUSec": "10s",
+        "StartupBlockIOWeight": "[not set]",
+        "StartupCPUShares": "[not set]",
+        "StartupCPUWeight": "[not set]",
+        "StartupIOWeight": "[not set]",
+        "StartupMemoryHigh": "infinity",
+        "StartupMemoryLow": "0",
+        "StartupMemoryMax": "infinity",
+        "StartupMemorySwapMax": "infinity",
+        "StartupMemoryZSwapMax": "infinity",
+        "StateChangeTimestamp": "Fri 2025-12-12 18:42:47 MSK",
+        "StateChangeTimestampMonotonic": "15396459508",
+        "StateDirectoryMode": "0755",
+        "StatusErrno": "0",
+        "StatusText": "Taking your SQL requests now...",
+        "StopWhenUnneeded": "no",
+        "SubState": "running",
+        "SuccessAction": "none",
+        "SurviveFinalKillSignal": "no",
+        "SyslogFacility": "3",
+        "SyslogLevel": "6",
+        "SyslogLevelPrefix": "yes",
+        "SyslogPriority": "30",
+        "SystemCallErrorNumber": "2147483646",
+        "TTYReset": "no",
+        "TTYVHangup": "no",
+        "TTYVTDisallocate": "no",
+        "TasksAccounting": "yes",
+        "TasksCurrent": "10",
+        "TasksMax": "7230",
+        "TimeoutAbortUSec": "15min",
+        "TimeoutCleanUSec": "infinity",
+        "TimeoutStartFailureMode": "terminate",
+        "TimeoutStartUSec": "15min",
+        "TimeoutStopFailureMode": "terminate",
+        "TimeoutStopUSec": "15min",
+        "TimerSlackNSec": "50000",
+        "Transient": "no",
+        "Type": "notify",
+        "UID": "101",
+        "UMask": "0007",
+        "UnitFilePreset": "enabled",
+        "UnitFileState": "enabled",
+        "User": "mysql",
+        "UtmpMode": "init",
+        "WantedBy": "multi-user.target",
+        "WatchdogSignal": "6",
+        "WatchdogTimestampMonotonic": "0",
+        "WatchdogUSec": "0"
+    }
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [mysql : Установить пароль root для MySQL (через command, так как по умолчанию без пароля)] ***
+task path: /mnt/shared/roles/mysql/tasks/main.yml:13
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.0235534-15358-213418118412109 `" && echo ansible-tmp-1765809487.0235534-15358-213418118412109="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.0235534-15358-213418118412109 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/command.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpeoymvesj TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.0235534-15358-213418118412109/AnsiballZ_command.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.0235534-15358-213418118412109/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.0235534-15358-213418118412109/AnsiballZ_command.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=maveenpnjspzpzcaseczqjmpxydhysyj] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-maveenpnjspzpzcaseczqjmpxydhysyj ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.0235534-15358-213418118412109/AnsiballZ_command.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.0235534-15358-213418118412109/ > /dev/null 2>&1 && sleep 0'
+[ERROR]: Task failed: Module failed: non-zero return code
+Origin: /mnt/shared/roles/mysql/tasks/main.yml:13:3
+
+11     state: started
+12     enabled: yes
+13 - name: Установить пароль root для MySQL (через command, так как по умолчанию без пароля)
+     ^ column 3
+
+fatal: [localhost]: FAILED! => {
+    "changed": true,
+    "cmd": [
+        "mysql",
+        "-u",
+        "root",
+        "-e",
+        "ALTER USER 'root'@'localhost' IDENTIFIED BY 'rootpass'; FLUSH PRIVILEGES;"
+    ],
+    "delta": "0:00:00.075738",
+    "end": "2025-12-15 17:38:07.405197",
+    "invocation": {
+        "module_args": {
+            "_raw_params": "mysql -u root -e \"ALTER USER 'root'@'localhost' IDENTIFIED BY 'rootpass'; FLUSH PRIVILEGES;\"",
+            "_uses_shell": false,
+            "argv": null,
+            "chdir": null,
+            "cmd": null,
+            "creates": null,
+            "executable": null,
+            "expand_argument_vars": true,
+            "removes": null,
+            "stdin": null,
+            "stdin_add_newline": true,
+            "strip_empty_ends": true
+        }
+    },
+    "msg": "non-zero return code",
+    "rc": 1,
+    "start": "2025-12-15 17:38:07.329459",
+    "stderr": "ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)",
+    "stderr_lines": [
+        "ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)"
+    ],
+    "stdout": "",
+    "stdout_lines": []
+}
+...ignoring
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [mysql : Создать базу данных для WordPress] *******************************
+task path: /mnt/shared/roles/mysql/tasks/main.yml:17
+redirecting (type: modules) ansible.builtin.mysql_db to community.mysql.mysql_db
+redirecting (type: modules) ansible.builtin.mysql_db to community.mysql.mysql_db
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.5589573-15386-195107503059989 `" && echo ansible-tmp-1765809487.5589573-15386-195107503059989="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.5589573-15386-195107503059989 `" ) && sleep 0'
+redirecting (type: modules) ansible.builtin.mysql_db to community.mysql.mysql_db
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible_collections/community/mysql/plugins/modules/mysql_db.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpultolpyi TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.5589573-15386-195107503059989/AnsiballZ_mysql_db.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.5589573-15386-195107503059989/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.5589573-15386-195107503059989/AnsiballZ_mysql_db.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=uhaalwirygdzguzfyjcuvquzhjqsnscz] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-uhaalwirygdzguzfyjcuvquzhjqsnscz ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.5589573-15386-195107503059989/AnsiballZ_mysql_db.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809487.5589573-15386-195107503059989/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "changed": false,
+    "db": "wordpress",
+    "db_list": [
+        "wordpress"
+    ],
+    "executed_commands": [],
+    "invocation": {
+        "module_args": {
+            "ca_cert": null,
+            "chdir": null,
+            "check_hostname": null,
+            "check_implicit_admin": false,
+            "client_cert": null,
+            "client_key": null,
+            "collation": "",
+            "config_file": "/root/.my.cnf",
+            "config_overrides_defaults": false,
+            "connect_timeout": 30,
+            "dump_extra_args": null,
+            "encoding": "",
+            "force": false,
+            "hex_blob": false,
+            "ignore_tables": [],
+            "login_host": "localhost",
+            "login_password": "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER",
+            "login_port": 3306,
+            "login_unix_socket": null,
+            "login_user": "root",
+            "master_data": 0,
+            "name": [
+                "wordpress"
+            ],
+            "pipefail": true,
+            "quick": true,
+            "restrict_config_file": false,
+            "single_transaction": false,
+            "skip_lock_tables": false,
+            "sql_log_bin": true,
+            "state": "present",
+            "target": null,
+            "unsafe_login_password": false,
+            "use_shell": false
+        }
+    }
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [mysql : Создать пользователя для WordPress] ******************************
+task path: /mnt/shared/roles/mysql/tasks/main.yml:24
+redirecting (type: modules) ansible.builtin.mysql_user to community.mysql.mysql_user
+redirecting (type: modules) ansible.builtin.mysql_user to community.mysql.mysql_user
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.272616-15414-116450804747128 `" && echo ansible-tmp-1765809488.272616-15414-116450804747128="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.272616-15414-116450804747128 `" ) && sleep 0'
+redirecting (type: modules) ansible.builtin.mysql_user to community.mysql.mysql_user
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible_collections/community/mysql/plugins/modules/mysql_user.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpxq7o7_5n TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.272616-15414-116450804747128/AnsiballZ_mysql_user.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.272616-15414-116450804747128/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.272616-15414-116450804747128/AnsiballZ_mysql_user.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=ffozcmudynjnetvwhdfsojgbwyywoqdp] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-ffozcmudynjnetvwhdfsojgbwyywoqdp ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.272616-15414-116450804747128/AnsiballZ_mysql_user.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.272616-15414-116450804747128/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "attributes": {},
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "append_privs": false,
+            "attributes": null,
+            "ca_cert": null,
+            "check_hostname": null,
+            "check_implicit_admin": false,
+            "client_cert": null,
+            "client_key": null,
+            "column_case_sensitive": true,
+            "config_file": "/root/.my.cnf",
+            "connect_timeout": 30,
+            "encrypted": false,
+            "force_context": false,
+            "host": "localhost",
+            "host_all": false,
+            "locked": null,
+            "login_host": "localhost",
+            "login_password": "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER",
+            "login_port": 3306,
+            "login_unix_socket": null,
+            "login_user": "root",
+            "name": "wpuser",
+            "password": "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER",
+            "password_expire": null,
+            "password_expire_interval": null,
+            "plugin": null,
+            "plugin_auth_string": null,
+            "plugin_hash_string": null,
+            "priv": "wordpress.*:ALL",
+            "resource_limits": null,
+            "salt": null,
+            "session_vars": null,
+            "sql_log_bin": true,
+            "state": "present",
+            "subtract_privs": false,
+            "tls_requires": null,
+            "update_password": "always"
+        }
+    },
+    "msg": "User unchanged",
+    "password_changed": false,
+    "user": "wpuser"
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [php : Установить PHP и модули] *******************************************
+task path: /mnt/shared/roles/php/tasks/main.yml:2
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.8573296-15442-41302560603391 `" && echo ansible-tmp-1765809488.8573296-15442-41302560603391="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.8573296-15442-41302560603391 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/apt.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpckqmj1mq TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.8573296-15442-41302560603391/AnsiballZ_apt.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.8573296-15442-41302560603391/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.8573296-15442-41302560603391/AnsiballZ_apt.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=sailbdekbrvsafzuwfqskasytgtmtkym] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-sailbdekbrvsafzuwfqskasytgtmtkym ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.8573296-15442-41302560603391/AnsiballZ_apt.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809488.8573296-15442-41302560603391/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "cache_update_time": 1765807286,
+    "cache_updated": false,
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "allow_change_held_packages": false,
+            "allow_downgrade": false,
+            "allow_unauthenticated": false,
+            "auto_install_module_deps": true,
+            "autoclean": false,
+            "autoremove": false,
+            "cache_valid_time": 0,
+            "clean": false,
+            "deb": null,
+            "default_release": null,
+            "dpkg_options": "force-confdef,force-confold",
+            "fail_on_autoremove": false,
+            "force": false,
+            "force_apt_get": false,
+            "install_recommends": null,
+            "lock_timeout": 60,
+            "name": [
+                "php",
+                "php-mysql",
+                "php-xml",
+                "php-mbstring",
+                "php-curl"
+            ],
+            "only_upgrade": false,
+            "package": [
+                "php",
+                "php-mysql",
+                "php-xml",
+                "php-mbstring",
+                "php-curl"
+            ],
+            "policy_rc_d": null,
+            "purge": false,
+            "state": "present",
+            "update_cache": true,
+            "update_cache_retries": 5,
+            "update_cache_retry_max_delay": 12,
+            "upgrade": null
+        }
+    }
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [wordpress : Скачать WordPress] *******************************************
+task path: /mnt/shared/roles/wordpress/tasks/main.yml:2
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834 `" && echo ansible-tmp-1765809490.408218-15487-136540331075834="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/get_url.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmp6coyoauq TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834/AnsiballZ_get_url.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834/AnsiballZ_get_url.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=kxbkgsgruxadnnjkevetbjqnkzrzzbwn] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-kxbkgsgruxadnnjkevetbjqnkzrzzbwn ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834/AnsiballZ_get_url.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "changed": false,
+    "checksum_dest": "256dda5bb6a43aecd806b7a62528f442c06e6c25",
+    "checksum_src": "256dda5bb6a43aecd806b7a62528f442c06e6c25",
+    "dest": "/tmp/wordpress.tar.gz",
+    "elapsed": 2,
+    "gid": 0,
+    "group": "root",
+    "invocation": {
+        "module_args": {
+            "attributes": null,
+            "backup": false,
+            "checksum": "",
+            "ciphers": null,
+            "client_cert": null,
+            "client_key": null,
+            "decompress": true,
+            "dest": "/tmp/wordpress.tar.gz",
+            "force": false,
+            "force_basic_auth": false,
+            "group": null,
+            "headers": null,
+            "http_agent": "ansible-httpget",
+            "mode": null,
+            "owner": null,
+            "selevel": null,
+            "serole": null,
+            "setype": null,
+            "seuser": null,
+            "timeout": 10,
+            "tmp_dest": null,
+            "unredirected_headers": [],
+            "unsafe_writes": false,
+            "url": "https://wordpress.org/latest.tar.gz",
+            "url_password": null,
+            "url_username": null,
+            "use_gssapi": false,
+            "use_netrc": true,
+            "use_proxy": true,
+            "validate_certs": true
+        }
+    },
+    "md5sum": "897a9558008a485a247e50e498e5bf51",
+    "mode": "0644",
+    "msg": "OK (27058021 bytes)",
+    "owner": "root",
+    "size": 27058021,
+    "src": "/home/vagrant/.ansible/tmp/ansible-tmp-1765809490.408218-15487-136540331075834/tmp8wib5do_",
+    "state": "file",
+    "status_code": 200,
+    "uid": 0,
+    "url": "https://wordpress.org/latest.tar.gz"
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [wordpress : Распаковать WordPress] ***************************************
+task path: /mnt/shared/roles/wordpress/tasks/main.yml:7
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931 `" && echo ansible-tmp-1765809493.9121454-15515-158817504741931="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/stat.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpc792qpxo TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/AnsiballZ_stat.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/AnsiballZ_stat.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=xdiconcsekgjfsyolypskahrjddrpass] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-xdiconcsekgjfsyolypskahrjddrpass ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/AnsiballZ_stat.py'"'"' && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/unarchive.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpz4e3pfi5 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/AnsiballZ_unarchive.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/AnsiballZ_unarchive.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=idewwdspcpgejckxeochtmmpvsyhloyk] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-idewwdspcpgejckxeochtmmpvsyhloyk ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/AnsiballZ_unarchive.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809493.9121454-15515-158817504741931/ > /dev/null 2>&1 && sleep 0'
+changed: [localhost] => {
+    "changed": true,
+    "dest": "/var/www/html/",
+    "extract_results": {
+        "cmd": [
+            "/usr/bin/tar",
+            "--extract",
+            "-C",
+            "/var/www/html",
+            "-z",
+            "-f",
+            "/tmp/wordpress.tar.gz"
+        ],
+        "err": "",
+        "out": "",
+        "rc": 0
+    },
+    "gid": 0,
+    "group": "root",
+    "handler": "TgzArchive",
+    "invocation": {
+        "module_args": {
+            "attributes": null,
+            "copy": true,
+            "creates": null,
+            "decrypt": true,
+            "dest": "/var/www/html/",
+            "exclude": [],
+            "extra_opts": [],
+            "group": null,
+            "include": [],
+            "io_buffer_size": 65536,
+            "keep_newer": false,
+            "list_files": false,
+            "mode": null,
+            "owner": null,
+            "remote_src": true,
+            "selevel": null,
+            "serole": null,
+            "setype": null,
+            "seuser": null,
+            "src": "/tmp/wordpress.tar.gz",
+            "unsafe_writes": false,
+            "validate_certs": true
+        }
+    },
+    "mode": "0755",
+    "owner": "root",
+    "size": 4096,
+    "src": "/tmp/wordpress.tar.gz",
+    "state": "directory",
+    "uid": 0
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [wordpress : Скопировать wp-config.php] ***********************************
+task path: /mnt/shared/roles/wordpress/tasks/main.yml:13
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441 `" && echo ansible-tmp-1765809496.4985037-15568-143000714006441="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/stat.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpwuy0eiib TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/AnsiballZ_stat.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/AnsiballZ_stat.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=exmmfwmdqdmuzgmgrrzhdfydemwyrwvr] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-exmmfwmdqdmuzgmgrrzhdfydemwyrwvr ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/AnsiballZ_stat.py'"'"' && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/file.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpw1tj1wi1 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/AnsiballZ_file.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/AnsiballZ_file.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=vmnkssbtablqlhegzafmnpjcqvrrbbxk] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-vmnkssbtablqlhegzafmnpjcqvrrbbxk ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/AnsiballZ_file.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809496.4985037-15568-143000714006441/ > /dev/null 2>&1 && sleep 0'
+ok: [localhost] => {
+    "changed": false,
+    "checksum": "fb918138cb9ade7c662c3b1beef4b5a7dbe24831",
+    "dest": "/var/www/html/wordpress/wp-config.php",
+    "diff": [],
+    "gid": 33,
+    "group": "www-data",
+    "invocation": {
+        "module_args": {
+            "_diff_peek": null,
+            "_original_basename": "wp-config.php.j2",
+            "access_time": null,
+            "access_time_format": "%Y%m%d%H%M.%S",
+            "attributes": null,
+            "dest": "/var/www/html/wordpress/wp-config.php",
+            "follow": true,
+            "force": false,
+            "group": null,
+            "mode": null,
+            "modification_time": null,
+            "modification_time_format": "%Y%m%d%H%M.%S",
+            "owner": null,
+            "path": "/var/www/html/wordpress/wp-config.php",
+            "recurse": false,
+            "selevel": null,
+            "serole": null,
+            "setype": null,
+            "seuser": null,
+            "src": null,
+            "state": "file",
+            "unsafe_writes": false
+        }
+    },
+    "mode": "0644",
+    "owner": "www-data",
+    "path": "/var/www/html/wordpress/wp-config.php",
+    "size": 860,
+    "state": "file",
+    "uid": 33
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+TASK [wordpress : Установить правильные права на файлы WordPress] **************
+task path: /mnt/shared/roles/wordpress/tasks/main.yml:19
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809497.3190296-15609-204794631948197 `" && echo ansible-tmp-1765809497.3190296-15609-204794631948197="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809497.3190296-15609-204794631948197 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/file.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpgqhbqts2 TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809497.3190296-15609-204794631948197/AnsiballZ_file.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809497.3190296-15609-204794631948197/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809497.3190296-15609-204794631948197/AnsiballZ_file.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=upldppfpowsiwgbihaghiznpotxnyxlh] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-upldppfpowsiwgbihaghiznpotxnyxlh ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809497.3190296-15609-204794631948197/AnsiballZ_file.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809497.3190296-15609-204794631948197/ > /dev/null 2>&1 && sleep 0'
+changed: [localhost] => {
+    "changed": true,
+    "gid": 33,
+    "group": "www-data",
+    "invocation": {
+        "module_args": {
+            "_diff_peek": null,
+            "_original_basename": null,
+            "access_time": null,
+            "access_time_format": "%Y%m%d%H%M.%S",
+            "attributes": null,
+            "follow": true,
+            "force": false,
+            "group": "www-data",
+            "mode": null,
+            "modification_time": null,
+            "modification_time_format": "%Y%m%d%H%M.%S",
+            "owner": "www-data",
+            "path": "/var/www/html/wordpress",
+            "recurse": true,
+            "selevel": null,
+            "serole": null,
+            "setype": null,
+            "seuser": null,
+            "src": null,
+            "state": "directory",
+            "unsafe_writes": false
+        }
+    },
+    "mode": "0755",
+    "owner": "www-data",
+    "path": "/var/www/html/wordpress",
+    "size": 4096,
+    "state": "directory",
+    "uid": 33
+}
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+NOTIFIED HANDLER apache : Перезапустить Apache for localhost
+Read `vars_file` '/mnt/shared/playbooks/../group_vars/all.yml'.
+
+RUNNING HANDLER [apache : Перезапустить Apache] ********************************
+task path: /mnt/shared/roles/apache/handlers/main.yml:2
+Running ansible.legacy.systemd
+<localhost> ESTABLISH LOCAL CONNECTION FOR USER: vagrant
+<localhost> EXEC /bin/sh -c 'echo ~vagrant && sleep 0'
+<localhost> EXEC /bin/sh -c '( umask 77 && mkdir -p "` echo /home/vagrant/.ansible/tmp `"&& mkdir "` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809498.1028137-15637-225098272933160 `" && echo ansible-tmp-1765809498.1028137-15637-225098272933160="` echo /home/vagrant/.ansible/tmp/ansible-tmp-1765809498.1028137-15637-225098272933160 `" ) && sleep 0'
+Using module file /home/vagrant/.local/lib/python3.13/site-packages/ansible/modules/systemd.py
+<localhost> PUT /home/vagrant/.ansible/tmp/ansible-local-15016ox6prjvl/tmpypy83kzg TO /home/vagrant/.ansible/tmp/ansible-tmp-1765809498.1028137-15637-225098272933160/AnsiballZ_systemd.py
+<localhost> EXEC /bin/sh -c 'chmod u+rwx /home/vagrant/.ansible/tmp/ansible-tmp-1765809498.1028137-15637-225098272933160/ /home/vagrant/.ansible/tmp/ansible-tmp-1765809498.1028137-15637-225098272933160/AnsiballZ_systemd.py && sleep 0'
+<localhost> EXEC /bin/sh -c 'sudo -H -S -p "[sudo via ansible, key=wekdjjseyjyxpatxuwkembbfjaawcefi] password:" -u root /bin/sh -c '"'"'echo BECOME-SUCCESS-wekdjjseyjyxpatxuwkembbfjaawcefi ; /usr/bin/python3.13 /home/vagrant/.ansible/tmp/ansible-tmp-1765809498.1028137-15637-225098272933160/AnsiballZ_systemd.py'"'"' && sleep 0'
+<localhost> EXEC /bin/sh -c 'rm -f -r /home/vagrant/.ansible/tmp/ansible-tmp-1765809498.1028137-15637-225098272933160/ > /dev/null 2>&1 && sleep 0'
+changed: [localhost] => {
+    "changed": true,
+    "invocation": {
+        "module_args": {
+            "daemon_reexec": false,
+            "daemon_reload": false,
+            "enabled": null,
+            "force": null,
+            "masked": null,
+            "name": "apache2",
+            "no_block": false,
+            "scope": "system",
+            "state": "restarted"
+        }
+    },
+    "name": "apache2",
+    "state": "started",
+    "status": {
+        "ActiveEnterTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "ActiveEnterTimestampMonotonic": "117920384269",
+        "ActiveExitTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "ActiveExitTimestampMonotonic": "117920226720",
+        "ActiveState": "active",
+        "After": "network.target remote-fs.target nss-lookup.target systemd-journald.socket basic.target systemd-tmpfiles-setup.service -.mount tmp.mount sysinit.target system.slice",
+        "AllowIsolate": "no",
+        "AssertResult": "yes",
+        "AssertTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "AssertTimestampMonotonic": "117920329202",
+        "Before": "shutdown.target",
+        "BindLogSockets": "no",
+        "BlockIOAccounting": "no",
+        "BlockIOWeight": "[not set]",
+        "CPUAccounting": "yes",
+        "CPUAffinityFromNUMA": "no",
+        "CPUQuotaPerSecUSec": "infinity",
+        "CPUQuotaPeriodUSec": "infinity",
+        "CPUSchedulingPolicy": "0",
+        "CPUSchedulingPriority": "0",
+        "CPUSchedulingResetOnFork": "no",
+        "CPUShares": "[not set]",
+        "CPUUsageNSec": "76025000",
+        "CPUWeight": "[not set]",
+        "CacheDirectoryMode": "0755",
+        "CanFreeze": "yes",
+        "CanIsolate": "no",
+        "CanLiveMount": "yes",
+        "CanReload": "yes",
+        "CanStart": "yes",
+        "CanStop": "yes",
+        "CapabilityBoundingSet": "cap_chown cap_dac_override cap_dac_read_search cap_fowner cap_fsetid cap_kill cap_setgid cap_setuid cap_setpcap cap_linux_immutable cap_net_bind_service cap_net_broadcast cap_net_admin cap_net_raw cap_ipc_lock cap_ipc_owner cap_sys_module cap_sys_rawio cap_sys_chroot cap_sys_ptrace cap_sys_pacct cap_sys_admin cap_sys_boot cap_sys_nice cap_sys_resource cap_sys_time cap_sys_tty_config cap_mknod cap_lease cap_audit_write cap_audit_control cap_setfcap cap_mac_override cap_mac_admin cap_syslog cap_wake_alarm cap_block_suspend cap_audit_read cap_perfmon cap_bpf cap_checkpoint_restore",
+        "CleanResult": "success",
+        "CollectMode": "inactive",
+        "ConditionResult": "yes",
+        "ConditionTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "ConditionTimestampMonotonic": "117920329200",
+        "ConfigurationDirectoryMode": "0755",
+        "Conflicts": "shutdown.target",
+        "ControlGroup": "/system.slice/apache2.service",
+        "ControlGroupId": "8194",
+        "ControlPID": "0",
+        "CoredumpFilter": "0x33",
+        "CoredumpReceive": "no",
+        "DebugInvocation": "no",
+        "DefaultDependencies": "yes",
+        "DefaultMemoryLow": "0",
+        "DefaultMemoryMin": "0",
+        "DefaultStartupMemoryLow": "0",
+        "Delegate": "no",
+        "Description": "The Apache HTTP Server",
+        "DevicePolicy": "auto",
+        "Documentation": "https://httpd.apache.org/docs/2.4/",
+        "DynamicUser": "no",
+        "EffectiveMemoryHigh": "1014427648",
+        "EffectiveMemoryMax": "1014427648",
+        "EffectiveTasksMax": "1095",
+        "Environment": "APACHE_STARTED_BY_SYSTEMD=true",
+        "ExecMainCode": "0",
+        "ExecMainExitTimestampMonotonic": "0",
+        "ExecMainHandoffTimestampMonotonic": "0",
+        "ExecMainPID": "15004",
+        "ExecMainStartTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "ExecMainStartTimestampMonotonic": "117920380000",
+        "ExecMainStatus": "0",
+        "ExecReload": "{ path=/usr/sbin/apachectl ; argv[]=/usr/sbin/apachectl graceful ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecReloadEx": "{ path=/usr/sbin/apachectl ; argv[]=/usr/sbin/apachectl graceful ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStart": "{ path=/usr/sbin/apachectl ; argv[]=/usr/sbin/apachectl start ; ignore_errors=no ; start_time=[Mon 2025-12-15 17:37:36 MSK] ; stop_time=[Mon 2025-12-15 17:37:36 MSK] ; pid=15000 ; code=exited ; status=0 }",
+        "ExecStartEx": "{ path=/usr/sbin/apachectl ; argv[]=/usr/sbin/apachectl start ; flags= ; start_time=[Mon 2025-12-15 17:37:36 MSK] ; stop_time=[Mon 2025-12-15 17:37:36 MSK] ; pid=15000 ; code=exited ; status=0 }",
+        "ExecStop": "{ path=/usr/sbin/apachectl ; argv[]=/usr/sbin/apachectl graceful-stop ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExecStopEx": "{ path=/usr/sbin/apachectl ; argv[]=/usr/sbin/apachectl graceful-stop ; flags= ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+        "ExitType": "main",
+        "ExtensionImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "FailureAction": "none",
+        "FileDescriptorStoreMax": "0",
+        "FileDescriptorStorePreserve": "restart",
+        "FinalKillSignal": "9",
+        "FragmentPath": "/usr/lib/systemd/system/apache2.service",
+        "FreezerState": "running",
+        "GID": "[not set]",
+        "GuessMainPID": "yes",
+        "IOAccounting": "no",
+        "IOReadBytes": "[not set]",
+        "IOReadOperations": "[not set]",
+        "IOSchedulingClass": "2",
+        "IOSchedulingPriority": "4",
+        "IOWeight": "[not set]",
+        "IOWriteBytes": "[not set]",
+        "IOWriteOperations": "[not set]",
+        "IPAccounting": "no",
+        "IPEgressBytes": "[no data]",
+        "IPEgressPackets": "[no data]",
+        "IPIngressBytes": "[no data]",
+        "IPIngressPackets": "[no data]",
+        "Id": "apache2.service",
+        "IgnoreOnIsolate": "no",
+        "IgnoreSIGPIPE": "yes",
+        "InactiveEnterTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "InactiveEnterTimestampMonotonic": "117920326812",
+        "InactiveExitTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "InactiveExitTimestampMonotonic": "117920332692",
+        "InvocationID": "5cf8fbc35f3e4674a3df05b57409ca69",
+        "JobRunningTimeoutUSec": "infinity",
+        "JobTimeoutAction": "none",
+        "JobTimeoutUSec": "infinity",
+        "KeyringMode": "private",
+        "KillMode": "mixed",
+        "KillSignal": "15",
+        "LimitAS": "infinity",
+        "LimitASSoft": "infinity",
+        "LimitCORE": "infinity",
+        "LimitCORESoft": "0",
+        "LimitCPU": "infinity",
+        "LimitCPUSoft": "infinity",
+        "LimitDATA": "infinity",
+        "LimitDATASoft": "infinity",
+        "LimitFSIZE": "infinity",
+        "LimitFSIZESoft": "infinity",
+        "LimitLOCKS": "infinity",
+        "LimitLOCKSSoft": "infinity",
+        "LimitMEMLOCK": "8388608",
+        "LimitMEMLOCKSoft": "8388608",
+        "LimitMSGQUEUE": "819200",
+        "LimitMSGQUEUESoft": "819200",
+        "LimitNICE": "0",
+        "LimitNICESoft": "0",
+        "LimitNOFILE": "524288",
+        "LimitNOFILESoft": "1024",
+        "LimitNPROC": "3652",
+        "LimitNPROCSoft": "3652",
+        "LimitRSS": "infinity",
+        "LimitRSSSoft": "infinity",
+        "LimitRTPRIO": "0",
+        "LimitRTPRIOSoft": "0",
+        "LimitRTTIME": "infinity",
+        "LimitRTTIMESoft": "infinity",
+        "LimitSIGPENDING": "3652",
+        "LimitSIGPENDINGSoft": "3652",
+        "LimitSTACK": "infinity",
+        "LimitSTACKSoft": "8388608",
+        "LiveMountResult": "success",
+        "LoadState": "loaded",
+        "LockPersonality": "no",
+        "LogLevelMax": "-1",
+        "LogRateLimitBurst": "0",
+        "LogRateLimitIntervalUSec": "0",
+        "LogsDirectoryMode": "0755",
+        "MainPID": "15004",
+        "ManagedOOMMemoryPressure": "auto",
+        "ManagedOOMMemoryPressureDurationUSec": "[not set]",
+        "ManagedOOMMemoryPressureLimit": "0",
+        "ManagedOOMPreference": "none",
+        "ManagedOOMSwap": "auto",
+        "MemoryAccounting": "yes",
+        "MemoryAvailable": "460865536",
+        "MemoryCurrent": "19628032",
+        "MemoryDenyWriteExecute": "no",
+        "MemoryHigh": "infinity",
+        "MemoryKSM": "no",
+        "MemoryLimit": "infinity",
+        "MemoryLow": "0",
+        "MemoryMax": "infinity",
+        "MemoryMin": "0",
+        "MemoryPeak": "19877888",
+        "MemoryPressureThresholdUSec": "200ms",
+        "MemoryPressureWatch": "auto",
+        "MemorySwapCurrent": "0",
+        "MemorySwapMax": "infinity",
+        "MemorySwapPeak": "0",
+        "MemoryZSwapCurrent": "0",
+        "MemoryZSwapMax": "infinity",
+        "MemoryZSwapWriteback": "yes",
+        "MountAPIVFS": "no",
+        "MountImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "NFileDescriptorStore": "0",
+        "NRestarts": "0",
+        "NUMAPolicy": "n/a",
+        "Names": "apache2.service",
+        "NeedDaemonReload": "no",
+        "Nice": "0",
+        "NoNewPrivileges": "no",
+        "NonBlocking": "no",
+        "NotifyAccess": "none",
+        "OOMPolicy": "continue",
+        "OOMScoreAdjust": "0",
+        "OnFailureJobMode": "replace",
+        "OnSuccessJobMode": "fail",
+        "Perpetual": "no",
+        "PrivateDevices": "no",
+        "PrivateIPC": "no",
+        "PrivateMounts": "no",
+        "PrivateNetwork": "no",
+        "PrivatePIDs": "no",
+        "PrivateTmp": "yes",
+        "PrivateTmpEx": "connected",
+        "PrivateUsers": "no",
+        "PrivateUsersEx": "no",
+        "ProcSubset": "all",
+        "ProtectClock": "no",
+        "ProtectControlGroups": "no",
+        "ProtectControlGroupsEx": "no",
+        "ProtectHome": "no",
+        "ProtectHostname": "no",
+        "ProtectKernelLogs": "no",
+        "ProtectKernelModules": "no",
+        "ProtectKernelTunables": "no",
+        "ProtectProc": "default",
+        "ProtectSystem": "no",
+        "RefuseManualStart": "no",
+        "RefuseManualStop": "no",
+        "ReloadResult": "success",
+        "ReloadSignal": "1",
+        "RemainAfterExit": "no",
+        "RemoveIPC": "no",
+        "Requires": "sysinit.target system.slice",
+        "Restart": "on-abort",
+        "RestartKillSignal": "15",
+        "RestartMaxDelayUSec": "infinity",
+        "RestartMode": "normal",
+        "RestartSteps": "0",
+        "RestartUSec": "100ms",
+        "RestartUSecNext": "100ms",
+        "RestrictNamespaces": "no",
+        "RestrictRealtime": "no",
+        "RestrictSUIDSGID": "no",
+        "Result": "success",
+        "RootDirectoryStartOnly": "no",
+        "RootEphemeral": "no",
+        "RootImagePolicy": "root=verity+signed+encrypted+unprotected+absent:usr=verity+signed+encrypted+unprotected+absent:home=encrypted+unprotected+absent:srv=encrypted+unprotected+absent:tmp=encrypted+unprotected+absent:var=encrypted+unprotected+absent",
+        "RuntimeDirectoryMode": "0755",
+        "RuntimeDirectoryPreserve": "no",
+        "RuntimeMaxUSec": "infinity",
+        "RuntimeRandomizedExtraUSec": "0",
+        "SameProcessGroup": "no",
+        "SecureBits": "0",
+        "SendSIGHUP": "no",
+        "SendSIGKILL": "yes",
+        "SetLoginEnvironment": "no",
+        "Slice": "system.slice",
+        "StandardError": "inherit",
+        "StandardInput": "null",
+        "StandardOutput": "journal",
+        "StartLimitAction": "none",
+        "StartLimitBurst": "5",
+        "StartLimitIntervalUSec": "10s",
+        "StartupBlockIOWeight": "[not set]",
+        "StartupCPUShares": "[not set]",
+        "StartupCPUWeight": "[not set]",
+        "StartupIOWeight": "[not set]",
+        "StartupMemoryHigh": "infinity",
+        "StartupMemoryLow": "0",
+        "StartupMemoryMax": "infinity",
+        "StartupMemorySwapMax": "infinity",
+        "StartupMemoryZSwapMax": "infinity",
+        "StateChangeTimestamp": "Mon 2025-12-15 17:37:36 MSK",
+        "StateChangeTimestampMonotonic": "117920384269",
+        "StateDirectoryMode": "0755",
+        "StatusErrno": "0",
+        "StopWhenUnneeded": "no",
+        "SubState": "running",
+        "SuccessAction": "none",
+        "SurviveFinalKillSignal": "no",
+        "SyslogFacility": "3",
+        "SyslogLevel": "6",
+        "SyslogLevelPrefix": "yes",
+        "SyslogPriority": "30",
+        "SystemCallErrorNumber": "2147483646",
+        "TTYReset": "no",
+        "TTYVHangup": "no",
+        "TTYVTDisallocate": "no",
+        "TasksAccounting": "yes",
+        "TasksCurrent": "6",
+        "TasksMax": "1095",
+        "TimeoutAbortUSec": "1min 30s",
+        "TimeoutCleanUSec": "infinity",
+        "TimeoutStartFailureMode": "terminate",
+        "TimeoutStartUSec": "1min 30s",
+        "TimeoutStopFailureMode": "terminate",
+        "TimeoutStopUSec": "1min 30s",
+        "TimerSlackNSec": "50000",
+        "Transient": "no",
+        "Type": "forking",
+        "UID": "[not set]",
+        "UMask": "0022",
+        "UnitFilePreset": "enabled",
+        "UnitFileState": "disabled",
+        "UtmpMode": "init",
+        "Wants": "tmp.mount -.mount",
+        "WantsMountsFor": "/tmp /var/tmp",
+        "WatchdogSignal": "6",
+        "WatchdogTimestampMonotonic": "0",
+        "WatchdogUSec": "0"
+    }
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=17   changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1  
+

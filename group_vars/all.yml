@@ -1,0 +1,8 @@
+ansible_become_pass: rootpass
+mysql_root_password: "rootpass"
+mysql_service: mariadb
+wp_db_name: "wordpress"
+wp_db_user: "wpuser"
+wp_db_password: "wppassword"
+wp_db_host: "localhost"
+server_ip: 192.168.56.10
